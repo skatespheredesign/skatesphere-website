@@ -146,8 +146,12 @@
   function leave() {
     leaving = true;
     root.classList.add('loader--out');
-    html.removeAttribute('data-loading');
-    document.dispatchEvent(new CustomEvent('ss:loaded'));
+    // the page's own animations (held at their first frame while the loader was up) start as the blue
+    // screen clears the top of the page, so the intro plays where people can see it
+    setTimeout(function () {
+      html.removeAttribute('data-loading');
+      document.dispatchEvent(new CustomEvent('ss:loaded'));
+    }, 450);
     setTimeout(function () { running = false; root.remove(); }, 1000);
   }
 })();

@@ -1631,6 +1631,8 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 
 /* ============ PAGE LOADER (assets/js/loader.js) ============ */
 html[data-loading] { overflow: hidden; }
+/* while the loader is up, the page's own CSS animations (like Home's drum-roll intro) wait at their first frame */
+html[data-loading] .page *, html[data-loading] .page *::before, html[data-loading] .page *::after { animation-play-state: paused !important; }
 .loader {
   position: fixed; inset: 0; z-index: 1000;
   display: grid; place-items: center;
