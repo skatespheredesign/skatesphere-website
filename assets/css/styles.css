@@ -288,6 +288,14 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 .intro__stick--b { animation: stick-b-approach 1.94s linear 1.7s both; }
 .intro__stick--a img { animation: stick-a-tap .36s 1.96s 3; }
 .intro__stick--b img { animation: stick-b-tap .36s 2.14s 3; }
+/* Tap the ball (main.js adds .is-again): just the drum roll again, from the moment the sticks line up (all 1.7s earlier) */
+.intro__dot { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.intro__art.is-reset :is(.intro__dot, .intro__stick, .intro__stick img) { animation: none; }
+.intro__art.is-again .intro__dot { animation: dot-hit .18s linear .386s 6; }
+.intro__art.is-again .intro__stick--a { animation: stick-a-approach 1.94s linear both; }
+.intro__art.is-again .intro__stick--b { animation: stick-b-approach 1.94s linear both; }
+.intro__art.is-again .intro__stick--a img { animation: stick-a-tap .36s .26s 3; }
+.intro__art.is-again .intro__stick--b img { animation: stick-b-tap .36s .44s 3; }
 
 /* =========================================================================
    BAND — blue, "putting brands in motion" + mascot (Figma y 1024–2048)

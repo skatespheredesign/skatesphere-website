@@ -153,6 +153,25 @@
     }
   });
 
+  /* ---- Home intro: tap the ball and the sticks play the drum roll again, every time.
+          (A tap while they're still drumming is let go, so the roll never jumps back half-way.) ---- */
+  var introDot = document.querySelector('.intro__dot');
+  if (introDot && !calm) {
+    var introArt = introDot.closest('.intro__art');
+    var introStick = introArt && introArt.querySelector('.intro__stick--a');
+    introDot.addEventListener('click', function () {
+      var busy = introStick && introStick.getAnimations && introStick.getAnimations().some(function (a) {
+        return a.playState === 'running';
+      });
+      if (busy) return;
+      introArt.classList.remove('is-again');
+      introArt.classList.add('is-reset');        // a moment with no animation at all, so the same ones
+      void introArt.offsetWidth;                 // can start again from the top
+      introArt.classList.remove('is-reset');
+      introArt.classList.add('is-again');
+    });
+  }
+
   /* ---- Chalk arrow by the services: draws itself when it scrolls into view, and again when you point at the list ---- */
   var arrow = document.querySelector('.band__arrow');
   if (arrow && !calm) {
@@ -440,12 +459,14 @@
         };
         var rest = at(bee);                                     // where it ends up (its CSS spot)
         var cellW = comb.querySelector('.hex--1').getBoundingClientRect().width;
-        // a stop beside each word, nudged towards the middle of its cell so the word stays readable
+        // where it pauses in each cell (as a share of the cell's width and height): up above its word, in the
+        // empty top part, so it never sits on the step name + question that show when a cell is tapped
+        // (those fill the lower half) or on the little picture in the first cell (top middle)
         var words = [1, 2, 3, 4].map(function (i) { return comb.querySelector('.hex__label--' + i); });
-        var stops = words.map(function (w, i) {
-          var L = at(w), H = at(comb.querySelector('.hex--' + (i + 1)));
-          var dx = H.x - L.x, dy = H.y - L.y, d = Math.hypot(dx, dy) || 1, k = cellW * 0.28;
-          return { x: L.x + dx / d * k, y: L.y + dy / d * k };
+        var SPOTS = [[0.82, 0.36], [0.64, 0.37], [0.29, 0.36], [0.42, 0.35]];
+        var stops = SPOTS.map(function (s, i) {
+          var H = comb.querySelector('.hex--' + (i + 1)).getBoundingClientRect();
+          return { x: H.left - box.left + H.width * s[0], y: H.top - box.top + H.height * s[1] };
         });
         var face = at(comb.querySelector('.hex--5'));
         var pts = [{ x: -box.left - rest.w, y: stops[0].y - cellW * 0.4 }]      // comes in from the left edge of the screen
