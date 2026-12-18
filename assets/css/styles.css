@@ -621,8 +621,9 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 .footer__bar { margin-top: calc(134 * var(--s)); display: flex; align-items: center; justify-content: space-between; }
 .footer__meta { display: flex; flex-direction: column; gap: calc(10 * var(--s)); }
 .footer__links { display: flex; flex-wrap: wrap; gap: calc(12.5 * var(--s)); font: 500 calc(20 * var(--s))/calc(30 * var(--s)) var(--font-text); text-transform: uppercase; }
-.footer__links a { color: var(--cream); text-decoration: underline; text-underline-position: from-font; text-decoration-thickness: from-font; transition: color .2s ease; }
-.footer__links a:hover { color: var(--white); text-decoration-color: var(--orange); }
+.footer__links a { color: var(--cream); text-decoration: underline; text-decoration-color: var(--sky); text-underline-position: from-font; text-decoration-thickness: from-font; transition: color .2s ease, text-decoration-color .2s ease; }
+/* muted line in the credit-line blue at rest; on hover (or keyboard focus) it turns solid white with the text */
+.footer__links a:hover, .footer__links a:focus-visible { color: var(--white); text-decoration-color: var(--white); }
 .footer__credit { font: 500 calc(20 * var(--s))/calc(30 * var(--s)) var(--font-text); color: var(--sky); text-transform: uppercase; }
 .footer__actions { display: flex; align-items: center; gap: calc(16 * var(--s)); }
 /* "Let's Talk." types itself out (main.js splits it into letters; without JS it is plain text) */
