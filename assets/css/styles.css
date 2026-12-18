@@ -709,7 +709,7 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 .sail__dim { opacity: .5; }
 .sail__ready { position: absolute; right: calc(124.36 * var(--s)); top: calc(519 * var(--s)); text-align: right; white-space: nowrap; }
 /* "you" rolls through thinkers / makers / creatives (Figma "You Ticker": hold 0.8s, slide up 0.3s ease-out) */
-.ticker { display: inline-block; vertical-align: top; height: var(--lh); margin-right: calc(12 * var(--s)); overflow: hidden; opacity: .5; }
+.ticker { display: inline-block; vertical-align: top; height: var(--lh); overflow: hidden; opacity: .5; }   /* only a normal space before "are.", same as "Ready when" */
 .ticker__track { display: block; text-align: right; animation: ticker 4.4s linear infinite; }
 @keyframes ticker {
   0%     { transform: translateY(0); }
@@ -1069,7 +1069,7 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
   .sail .display { font-size: clamp(32px, 9.4vw, 46px); line-height: 1.1; --lh: 1.1em; margin-top: 0; }
   .sail__we, .sail__ready { position: relative; left: auto; right: auto; top: auto; }
   .sail__track { position: relative; left: auto; top: auto; width: calc(100% + 2 * var(--g)); height: auto; aspect-ratio: 1407 / 336; margin: 28px calc(-1 * var(--g)); }
-  .ticker { margin-right: 8px; }
+  
 
   /* Team */
   .team .frame { padding: 72px var(--g) 64px; }
