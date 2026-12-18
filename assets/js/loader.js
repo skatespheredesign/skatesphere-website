@@ -2,7 +2,7 @@
    The fishbowl sits still with its shadow; a fish swims back and forth in a little water, the water rises
    as the page loads, and when the bowl is full the blue screen lifts away.
    How full the bowl is follows the page's real progress (its images, fonts and the browser's "load"),
-   but it never rushes: filling takes at least a couple of seconds, so the fish gets its moment.
+   but it never rushes: filling takes at least about a second, so the fish still gets its moment.
    Shown on the first page of a visit and on reloads, never with reduced motion. While it runs, <html>
    carries data-loading; when it lifts it fires "ss:loaded", which starts the page's own animations. */
 (function () {
@@ -48,7 +48,7 @@
   var shown = 0;                       // how full the bowl looks, 0–1
   function fill(dt) {
     var target = realProgress();
-    shown += Math.max(0, Math.min(1 / 2.3, (target - shown) * 5)) * dt;   // never faster than a full bowl in 2.3s
+    shown += Math.max(0, Math.min(1 / 1.1, (target - shown) * 10)) * dt;  // never faster than a full bowl in 1.1s
     if (target === 1 && 1 - shown < .004) shown = 1;
   }
 
@@ -129,14 +129,14 @@
     var dt = Math.min(.034, (now - last) / 1000); last = now; t += dt;
     fill(dt);
     var goal = LOW + (HIGH - LOW) * shown, prev = level;
-    level += (goal - level) * Math.min(1, dt * 9);
+    level += (goal - level) * Math.min(1, dt * 12);
     // rising water rocks a little
     wobv += (-60 * wob - 2.2 * wobv + (prev - level) * 30) * dt; wob += wobv * dt;
     drawWater(); drawFish(dt);
     if (shown >= 1) {                                // full: the fish is delighted, then the page opens
       fullFor += dt;
       spark.setAttribute('opacity', Math.min(1, fullFor / .12).toFixed(2));
-      if (!leaving && fullFor > .55) leave();
+      if (!leaving && fullFor > .3) leave();
     }
     requestAnimationFrame(frame);
   }
@@ -151,7 +151,7 @@
     setTimeout(function () {
       html.removeAttribute('data-loading');
       document.dispatchEvent(new CustomEvent('ss:loaded'));
-    }, 450);
-    setTimeout(function () { running = false; root.remove(); }, 1000);
+    }, 350);
+    setTimeout(function () { running = false; root.remove(); }, 800);
   }
 })();
