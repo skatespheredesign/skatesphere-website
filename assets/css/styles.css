@@ -336,11 +336,9 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
   white-space: nowrap;
   pointer-events: auto;
 }
-/* Orange line follows the pointer: drawn under "Branding & Identity" when the section arrives, then under whichever service is hovered */
+/* Orange line only on hover: none by default, drawn under whichever service the pointer is on */
 .services li { cursor: default; }
 .services .scribble::after { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
-.services li:first-child .scribble::after { -webkit-mask-position: 0 0; mask-position: 0 0; }
-[data-motion="on"] .services li:first-child .scribble:not([data-shown="true"])::after { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
 .services:hover li .scribble::after { -webkit-mask-position: 100% 0; mask-position: 100% 0; transition-duration: .25s; }
 .services li:hover .scribble::after { -webkit-mask-position: 0 0; mask-position: 0 0; transition-duration: .6s; }
 .welove {
