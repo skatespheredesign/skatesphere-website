@@ -3,7 +3,8 @@
    as the page loads, and when the bowl is full the blue screen lifts away.
    How full the bowl is follows the page's real progress (its images, fonts and the browser's "load"),
    but it never rushes: filling takes at least about a second, so the fish still gets its moment.
-   Shown on the first page of a visit and on reloads, never with reduced motion. While it runs, <html>
+   Shown once per browser: on the first page someone ever opens here. Reloads, later visits and other pages
+   skip it (remembered in localStorage, or for the visit if that's blocked); never with reduced motion. While it runs, <html>
    carries data-loading; when it lifts it fires "ss:loaded", which starts the page's own animations. */
 (function () {
   'use strict';
@@ -12,9 +13,10 @@
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   var nav = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
   var type = nav ? nav.type : 'navigate';
-  var seen = null;
-  try { seen = sessionStorage.getItem('ss-loader'); sessionStorage.setItem('ss-loader', '1'); } catch (e) {}
-  if (type === 'back_forward' || (seen && type !== 'reload')) return;
+  var KEY = 'ss-loader-seen', seen = null;
+  try { seen = localStorage.getItem(KEY); localStorage.setItem(KEY, '1'); } catch (e) {}
+  try { seen = seen || sessionStorage.getItem(KEY); sessionStorage.setItem(KEY, '1'); } catch (e) {}
+  if (type === 'back_forward' || seen) return;
 
   html.setAttribute('data-loading', '');
   var root = document.createElement('div');
