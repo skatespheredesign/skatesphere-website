@@ -145,7 +145,7 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
   top: calc(52 * var(--s));
   left: 50%;
   transform: translateX(-50%);
-  width: calc(960 * var(--s));
+  width: calc(800 * var(--s));
   height: calc(100 * var(--s));
   padding: calc(28 * var(--s)) calc(40 * var(--s)) 0 calc(30 * var(--s));
   display: flex;
