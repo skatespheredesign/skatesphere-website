@@ -153,10 +153,18 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
   align-items: flex-start;
   background: var(--blue);
   border-radius: calc(8 * var(--s));
-  transition: translate .4s cubic-bezier(.3, .7, .3, 1), box-shadow .3s ease;
+  transition: translate .4s cubic-bezier(.3, .7, .3, 1), box-shadow .3s ease, background-color .3s ease;
 }
-.nav.is-floating { box-shadow: 0 10px 30px rgba(0, 23, 73, .18), 0 0 0 1.5px rgba(243, 241, 228, .45); }
-/* once the page has scrolled: a soft shadow lifts it off the content, and a faint cream edge keeps it visible over blue sections */
+/* Once the page has scrolled it turns to blue glass: see-through, with the page blurred behind it, and a thin light edge.
+   Solid blue at the very top, as in Figma. */
+.nav.is-floating {
+  background-color: rgba(33, 31, 254, .5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 8px 32px rgba(0, 23, 73, .12), inset 0 0 0 1px rgba(255, 255, 255, .28);
+}
+.nav.is-floating .nav__panel { background-color: rgba(33, 31, 254, .97); box-shadow: 0 8px 32px rgba(0, 23, 73, .14); }   /* links need a calmer backdrop */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .nav.is-floating { background-color: rgba(33, 31, 254, .9); } }
 .nav.is-hidden { translate: 0 calc(-100% - 6rem); }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 .nav__logo img { width: calc(96 * var(--s)); height: calc(46 * var(--s)); }
