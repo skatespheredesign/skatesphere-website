@@ -140,8 +140,8 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
    NAV
    ========================================================================= */
 .nav {
-  position: absolute;
-  z-index: 20;
+  position: fixed;   /* floats over the page; main.js hides it while scrolling down, brings it back on scroll up */
+  z-index: 30;
   top: calc(40 * var(--s));
   left: 50%;
   transform: translateX(-50%);
@@ -153,7 +153,12 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
   align-items: flex-start;
   background: var(--blue);
   border-radius: calc(8 * var(--s));
+  transition: translate .4s cubic-bezier(.3, .7, .3, 1), box-shadow .3s ease;
 }
+.nav.is-floating { box-shadow: 0 10px 30px rgba(0, 23, 73, .18), 0 0 0 1.5px rgba(243, 241, 228, .45); }
+/* once the page has scrolled: a soft shadow lifts it off the content, and a faint cream edge keeps it visible over blue sections */
+.nav.is-hidden { translate: 0 calc(-100% - 6rem); }
+@media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
 .nav__logo img { width: calc(96 * var(--s)); height: calc(46 * var(--s)); }
 .nav__menu { position: relative; width: calc(48 * var(--s)); height: calc(20 * var(--s)); margin-top: calc(12 * var(--s)); }
 .nav__menu::before { content: ""; position: absolute; inset: calc(-14 * var(--s)); }

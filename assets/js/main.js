@@ -31,6 +31,28 @@
     });
   }
 
+  /* ---- Floating menu bar: slides away while scrolling down, comes back on any scroll up.
+     Always shown near the top of the page, while its menu is open, and when it has keyboard focus. ---- */
+  if (nav) {
+    var lastY = window.scrollY, ticking = false;
+    var place = function () {
+      ticking = false;
+      var y = Math.max(0, window.scrollY), dy = y - lastY;
+      nav.classList.toggle('is-floating', y > 8);
+      if (y < 120 || nav.classList.contains('is-open') || nav.querySelector(':focus-visible')) {
+        nav.classList.remove('is-hidden'); lastY = y; return;
+      }
+      if (Math.abs(dy) < 6) return;          // ignore tiny jitters (trackpads, address bars)
+      nav.classList.toggle('is-hidden', dy > 0);
+      lastY = y;
+    };
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(place); }
+    }, { passive: true });
+    nav.addEventListener('focusin', function () { nav.classList.remove('is-hidden'); });
+    place();
+  }
+
   /* ---- "What we run on" cards: tap to flip on touch screens, Enter/Space on keyboard ---- */
   var cards = document.querySelectorAll('.flip');
   var canHover = window.matchMedia('(hover: hover)').matches;
