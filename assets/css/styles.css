@@ -395,6 +395,7 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 .about__photo--turn { -webkit-tap-highlight-color: transparent; }
 .about__look { position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease; }
 .about__photo--turn.is-turned .about__look { opacity: 1; }
+.about__photo--turn.is-peek .about__look { opacity: 1; }   /* the one-time turn when it first comes into view (main.js) */
 @media (hover: hover) { .about__photo--turn:hover .about__look { opacity: 1; } }   /* (phones: tap instead, so the look doesn't stick) */
 .bubble { position: absolute; border-radius: 50%; background: var(--cream); }
 .bubble--1 { left: calc(200.9 * var(--s));  top: calc(322.8 * var(--s)); width: calc(165.15 * var(--s)); height: calc(165.15 * var(--s)); }

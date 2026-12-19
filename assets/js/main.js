@@ -225,6 +225,27 @@
     fig.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') fig.classList.remove('is-turned'); });
   });
 
+  /* ...and the first time each of these photos is properly in view, it turns by itself once, for a moment,
+     so people see there's something to play with. After that it's hover / tap only. (Not with reduced motion.) */
+  if (!calm && 'IntersectionObserver' in window) {
+    document.querySelectorAll('.about__photo--turn').forEach(function (fig) {
+      var look = fig.querySelector('.about__look');
+      if (!look) return;
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        seen.disconnect();
+        var ready = look.decode ? look.decode().catch(function () {}) : Promise.resolve();   // wait for the second photo
+        ready.then(function () {
+          setTimeout(function () {
+            fig.classList.add('is-peek');
+            setTimeout(function () { fig.classList.remove('is-peek'); }, 1600);
+          }, 900);
+        });
+      }, { threshold: 0.6 });
+      seen.observe(fig);
+    });
+  }
+
   /* ---- Dream bubbles: pop in towards the photo, one second after it scrolls into view ---- */
   var bubbles = document.querySelector('.bubbles');
   var photo = document.querySelector('.about__photo');
