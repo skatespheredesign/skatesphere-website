@@ -1744,31 +1744,25 @@ html[data-loading] .page *, html[data-loading] .page *::before, html[data-loadin
 }
 
 /* =========================================================================
-   CUSTOM CURSOR (main.js; mouse and trackpad only): blue dot + dashed ring that trails it
+   CUSTOM CURSOR (main.js; mouse and trackpad only): one blue ball that grows over anything clickable
    ========================================================================= */
 .cursor { display: none; }
 @media (hover: hover) and (pointer: fine) {
   html.has-cursor, html.has-cursor * { cursor: none !important; }
   html.has-cursor :is(input, textarea, [contenteditable="true"]) { cursor: text !important; }
-  .cursor { --c: var(--blue); --halo: rgba(243, 241, 228, .95); display: block; position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; opacity: 0; transition: opacity .2s ease; }
+  .cursor { --c: 33, 31, 254; --halo: rgba(243, 241, 228, .95); display: block; position: fixed; left: 0; top: 0; z-index: 2000; pointer-events: none; opacity: 0; transition: opacity .2s ease; will-change: transform; }
   .cursor.is-on { opacity: 1; }
   .cursor.is-text { opacity: 0; }                     /* over a text field the normal text cursor shows */
-  .cursor__dot, .cursor__ring { position: fixed; left: 0; top: 0; will-change: transform; }
-  /* a thin outline in the opposite colour keeps both parts visible over blue artwork (cream over cream art) */
-  .cursor__dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1.5px var(--halo); transition: scale .25s ease, background-color .2s ease; }
-  .cursor__ring { width: 40px; height: 40px; margin: -20px 0 0 -20px; }
-  .cursor__ring::before {
-    content: ""; position: absolute; inset: 0; border-radius: 50%;
-    border: 1.5px dashed var(--c);
-    filter: drop-shadow(0 0 .6px var(--halo)) drop-shadow(0 0 .6px var(--halo));
-    animation: cursor-spin 9s linear infinite;
-    transition: inset .35s cubic-bezier(.3, 1.4, .5, 1), border-color .2s ease, background-color .25s ease;
+  /* a thin outline in the opposite colour keeps it visible over blue artwork (or cream over cream) */
+  .cursor__ball {
+    display: block; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%;
+    background-color: rgb(var(--c)); box-shadow: 0 0 0 1.5px var(--halo);
+    transition: scale .4s cubic-bezier(.3, 1.4, .5, 1), background-color .25s ease, box-shadow .25s ease;
   }
-  .cursor.is-hover .cursor__ring::before { inset: -14px; background-color: rgba(33, 31, 254, .08); animation-duration: 3s; }
-  .cursor.is-hover .cursor__dot { scale: .6; }
-  .cursor.is-down .cursor__ring::before { inset: 7px; }
-  .cursor.is-light { --c: var(--cream); --halo: rgba(33, 31, 254, .95); }
-  .cursor.is-light.is-hover .cursor__ring::before { background-color: rgba(243, 241, 228, .14); }
+  /* over something clickable it grows to 56px and turns see-through, so the link or button still shows */
+  .cursor.is-hover .cursor__ball { scale: 3.5; background-color: rgba(var(--c), .25); box-shadow: 0 0 0 .4px var(--halo); }
+  .cursor.is-down .cursor__ball { scale: .75; }
+  .cursor.is-hover.is-down .cursor__ball { scale: 3; }
+  .cursor.is-light { --c: 243, 241, 228; --halo: rgba(33, 31, 254, .95); }
 }
-@keyframes cursor-spin { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .cursor__ring::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .cursor__ball { transition: background-color .25s ease; } }

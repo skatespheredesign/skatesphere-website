@@ -786,20 +786,19 @@
     call.rel = 'noopener';
   }
 
-  /* ---- Custom cursor (mouse / trackpad only): a blue dot with a dashed ring that trails behind it.
-          The ring opens up over anything clickable, turns cream over blue sections, and steps aside for
-          text fields so the normal text cursor shows there. Phones and tablets keep their own behaviour. ---- */
+  /* ---- Custom cursor (mouse / trackpad only): one blue ball that glides after the pointer and grows over
+          anything clickable, so people can tell something is there. It turns cream over blue sections and
+          steps aside for text fields so the normal text cursor shows there. Phones and tablets keep their own. ---- */
   (function () {
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     var root = document.createElement('div');
     root.className = 'cursor';
     root.setAttribute('aria-hidden', 'true');
-    root.innerHTML = '<span class="cursor__ring"></span><span class="cursor__dot"></span>';
+    root.innerHTML = '<span class="cursor__ball"></span>';
     document.body.appendChild(root);
     document.documentElement.classList.add('has-cursor');
-    var dot = root.querySelector('.cursor__dot'), ring = root.querySelector('.cursor__ring');
-    var x = -100, y = -100, rx = -100, ry = -100, raf = 0;
-    var LAG = calm ? 1 : .18;                       // how quickly the ring catches up (1 = no trail)
+    var x = -100, y = -100, bx = -100, by = -100, raf = 0;
+    var EASE = calm ? 1 : .35;                      // how quickly the ball catches up (1 = sticks to the pointer)
     var CLICK = 'a, button, [role="button"], label, summary, select, [tabindex]:not([tabindex="-1"]), .hex, .about__photo--turn, .intro__dot, [data-cursor="hover"]';
     var TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), textarea, [contenteditable="true"]';
     var shade = new WeakMap();
@@ -820,14 +819,13 @@
       return blue;
     };
     var frame = function () {
-      rx += (x - rx) * LAG; ry += (y - ry) * LAG;
-      dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
-      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
-      raf = (Math.abs(x - rx) > .1 || Math.abs(y - ry) > .1) ? requestAnimationFrame(frame) : 0;
+      bx += (x - bx) * EASE; by += (y - by) * EASE;
+      root.style.transform = 'translate3d(' + bx + 'px,' + by + 'px,0)';
+      raf = (Math.abs(x - bx) > .1 || Math.abs(y - by) > .1) ? requestAnimationFrame(frame) : 0;
     };
     window.addEventListener('mousemove', function (e) {
       x = e.clientX; y = e.clientY;
-      if (!root.classList.contains('is-on')) { rx = x; ry = y; root.classList.add('is-on'); }
+      if (!root.classList.contains('is-on')) { bx = x; by = y; root.classList.add('is-on'); }
       if (!raf) raf = requestAnimationFrame(frame);
     }, { passive: true });
     document.addEventListener('mouseover', function (e) {
