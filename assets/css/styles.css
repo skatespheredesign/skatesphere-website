@@ -1759,10 +1759,10 @@ html[data-loading] .page *, html[data-loading] .page *::before, html[data-loadin
     background-color: rgb(var(--c)); box-shadow: 0 0 0 1.5px var(--halo);
     transition: scale .4s cubic-bezier(.3, 1.4, .5, 1), background-color .25s ease, box-shadow .25s ease;
   }
-  /* over something clickable it grows to 32px (2x) and turns see-through, so the link or button still shows */
-  .cursor.is-hover .cursor__ball { scale: 2; background-color: rgba(var(--c), .25); box-shadow: 0 0 0 .75px var(--halo); }
+  /* over something clickable it grows to 20px and turns see-through, so the link or button still shows */
+  .cursor.is-hover .cursor__ball { scale: 1.25; background-color: rgba(var(--c), .25); box-shadow: 0 0 0 1.2px var(--halo); }
   .cursor.is-down .cursor__ball { scale: .75; }
-  .cursor.is-hover.is-down .cursor__ball { scale: 1.7; }
+  .cursor.is-hover.is-down .cursor__ball { scale: 1.05; }
   .cursor.is-light { --c: 243, 241, 228; --halo: rgba(33, 31, 254, .95); }
 }
 @media (prefers-reduced-motion: reduce) { .cursor__ball { transition: background-color .25s ease; } }
