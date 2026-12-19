@@ -785,4 +785,61 @@
     call.target = '_blank';
     call.rel = 'noopener';
   }
+
+  /* ---- Custom cursor (mouse / trackpad only): a blue dot with a dashed ring that trails behind it.
+          The ring opens up over anything clickable, turns cream over blue sections, and steps aside for
+          text fields so the normal text cursor shows there. Phones and tablets keep their own behaviour. ---- */
+  (function () {
+    if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var root = document.createElement('div');
+    root.className = 'cursor';
+    root.setAttribute('aria-hidden', 'true');
+    root.innerHTML = '<span class="cursor__ring"></span><span class="cursor__dot"></span>';
+    document.body.appendChild(root);
+    document.documentElement.classList.add('has-cursor');
+    var dot = root.querySelector('.cursor__dot'), ring = root.querySelector('.cursor__ring');
+    var x = -100, y = -100, rx = -100, ry = -100, raf = 0;
+    var LAG = calm ? 1 : .18;                       // how quickly the ring catches up (1 = no trail)
+    var CLICK = 'a, button, [role="button"], label, summary, select, [tabindex]:not([tabindex="-1"]), .hex, .about__photo--turn, .intro__dot, [data-cursor="hover"]';
+    var TEXT = 'input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), textarea, [contenteditable="true"]';
+    var shade = new WeakMap();
+    var isBlue = function (s) {                     // our blue (#211FFE), solid or glass
+      var m = /rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/.exec(s);
+      return !!m && +m[1] < 90 && +m[2] < 90 && +m[3] > 200 && (m[4] === undefined || +m[4] >= .45);
+    };
+    var onBlue = function (el) {                    // is the nearest painted background behind this element blue?
+      if (shade.has(el)) return shade.get(el);
+      var blue = false;
+      for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+        var cs = getComputedStyle(n), bg = cs.backgroundColor;
+        if (/rgb\(33, 31, 254\)/.test(cs.backgroundImage)) { blue = true; break; }   // e.g. the footer's blue
+        var a = /rgba\([^)]*,\s*([\d.]+)\)/.exec(bg);
+        if (bg !== 'transparent' && (!a || +a[1] >= .45)) { blue = isBlue(bg); break; }
+      }
+      shade.set(el, blue);
+      return blue;
+    };
+    var frame = function () {
+      rx += (x - rx) * LAG; ry += (y - ry) * LAG;
+      dot.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      ring.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
+      raf = (Math.abs(x - rx) > .1 || Math.abs(y - ry) > .1) ? requestAnimationFrame(frame) : 0;
+    };
+    window.addEventListener('mousemove', function (e) {
+      x = e.clientX; y = e.clientY;
+      if (!root.classList.contains('is-on')) { rx = x; ry = y; root.classList.add('is-on'); }
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+    document.addEventListener('mouseover', function (e) {
+      var t = e.target && e.target.nodeType === 1 ? e.target : null;
+      if (!t) return;
+      root.classList.toggle('is-text', !!t.closest(TEXT));
+      root.classList.toggle('is-hover', !!t.closest(CLICK));
+      root.classList.toggle('is-light', onBlue(t));
+    });
+    document.documentElement.addEventListener('mouseleave', function () { root.classList.remove('is-on'); });
+    window.addEventListener('mousedown', function () { root.classList.add('is-down'); });
+    window.addEventListener('mouseup', function () { root.classList.remove('is-down'); });
+    window.addEventListener('scroll', function () { shade = new WeakMap(); }, { passive: true });   // the menu bar turns to glass
+  })();
 });
