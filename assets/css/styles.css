@@ -142,10 +142,10 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 .nav {
   position: absolute;
   z-index: 20;
-  top: calc(40 * var(--s));
+  top: calc(52 * var(--s));
   left: 50%;
   transform: translateX(-50%);
-  width: calc(1040 * var(--s));
+  width: calc(960 * var(--s));
   height: calc(100 * var(--s));
   padding: calc(28 * var(--s)) calc(40 * var(--s)) 0 calc(30 * var(--s));
   display: flex;
@@ -192,19 +192,23 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 /* =========================================================================
    INTRO — wordmark (Figma y 0–1024)
    ========================================================================= */
-/* The whole wordmark fits the first screen: --u is one Figma pixel by width (--s) or by window height, whichever is
-   smaller (never below 55% of --s, so very short windows scroll instead of crowding the menu bar) */
+/* The whole wordmark fits the first screen. --H: the intro's height (the window, between 585 and 1024 Figma px).
+   --aw: the artwork's width: its Figma size, or as wide as fits between the menu bar (bottom at 152) and the
+   bottom of the screen, keeping at least 50 Figma px of air above it and 20 below "DESIGN STUDIO"
+   (sticks to studio line = 0.6157 of the width). --below: air under it, 40 at Figma size, never under 20. */
 .intro {
-  --u: clamp(calc(.55 * var(--s)), calc(100vh / 1024), var(--s));
-  --u: clamp(calc(.55 * var(--s)), calc(100svh / 1024), var(--s));
-  height: calc(1024 * var(--u)); position: relative; z-index: 3;
+  --H: clamp(calc(585 * var(--s)), 100vh, calc(1024 * var(--s)));
+  --H: clamp(calc(585 * var(--s)), 100svh, calc(1024 * var(--s)));
+  --aw: min(calc(1089 * var(--s)), calc((var(--H) - 222 * var(--s)) * 1.62417));
+  --below: clamp(calc(20 * var(--s)), calc((var(--H) - 152 * var(--s) - var(--aw) * .615702) * .2), calc(40 * var(--s)));
+  height: var(--H); position: relative; z-index: 3;
 }
 .intro .frame { height: 100%; }
 .intro__art {
   position: absolute;
-  left: calc(855.5 * var(--s) - 544.5 * var(--u));   /* keeps its Figma centre line when it shrinks */
-  top: calc(313.5 * var(--u));
-  width: calc(1089 * var(--u));
+  left: calc(855.5 * var(--s) - var(--aw) / 2);   /* keeps its Figma centre line when it shrinks */
+  top: calc(var(--H) - var(--below) - var(--aw) * .615702);
+  width: var(--aw);
   aspect-ratio: 1089 / 641.5;
   container-type: inline-size;
 }
