@@ -142,12 +142,12 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
 .nav {
   position: absolute;
   z-index: 20;
-  top: calc(52 * var(--s));
+  top: calc(40 * var(--s));
   left: 50%;
   transform: translateX(-50%);
-  width: calc(800 * var(--s));
-  height: calc(100 * var(--s));
-  padding: calc(28 * var(--s)) calc(40 * var(--s)) 0 calc(30 * var(--s));
+  width: calc(1040 * var(--s));
+  height: calc(80 * var(--s));   /* slimmer than Figma's 100; logo stays centred (17 above and below) */
+  padding: calc(17 * var(--s)) calc(40 * var(--s)) 0 calc(30 * var(--s));
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -193,14 +193,14 @@ button { font: inherit; color: inherit; text-transform: inherit; background: non
    INTRO — wordmark (Figma y 0–1024)
    ========================================================================= */
 /* The whole wordmark fits the first screen. --H: the intro's height (the window, between 585 and 1024 Figma px).
-   --aw: the artwork's width: its Figma size, or as wide as fits between the menu bar (bottom at 152) and the
+   --aw: the artwork's width: its Figma size, or as wide as fits between the menu bar (bottom at 120) and the
    bottom of the screen, keeping at least 50 Figma px of air above it and 20 below "DESIGN STUDIO"
    (sticks to studio line = 0.6157 of the width). --below: air under it, 40 at Figma size, never under 20. */
 .intro {
   --H: clamp(calc(585 * var(--s)), 100vh, calc(1024 * var(--s)));
   --H: clamp(calc(585 * var(--s)), 100svh, calc(1024 * var(--s)));
-  --aw: min(calc(1089 * var(--s)), calc((var(--H) - 222 * var(--s)) * 1.62417));
-  --below: clamp(calc(20 * var(--s)), calc((var(--H) - 152 * var(--s) - var(--aw) * .615702) * .2), calc(40 * var(--s)));
+  --aw: min(calc(1089 * var(--s)), calc((var(--H) - 190 * var(--s)) * 1.62417));
+  --below: clamp(calc(20 * var(--s)), calc((var(--H) - 120 * var(--s) - var(--aw) * .615702) * .2), calc(40 * var(--s)));
   height: var(--H); position: relative; z-index: 3;
 }
 .intro .frame { height: 100%; }
